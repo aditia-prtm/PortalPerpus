@@ -48,6 +48,27 @@ body {
     min-height: 54px;
 }
 
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 245, 235, 0.08);
+    border: 1px solid rgba(255, 245, 235, 0.16);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 0.45rem;
+    cursor: pointer;
+}
+
+.nav-collapse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 1rem;
+    margin-left: 1rem;
+}
+
 .brand {
     display: flex;
     flex-direction: column;
@@ -649,17 +670,82 @@ input:focus, select:focus, textarea:focus {
     color: #cbbeb2;
 }
 
+@media (max-width: 960px) {
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-collapse {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 245, 235, 0.12);
+    }
+
+    .nav-collapse.open {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .nav-links a {
+        padding: 0.55rem 0.9rem;
+    }
+
+    .nav-user {
+        justify-content: space-between;
+        padding: 0.65rem 0.25rem 0.15rem;
+        border-top: 1px solid rgba(255, 245, 235, 0.1);
+    }
+}
+
 @media (max-width: 860px) {
     .login-split-layout {
         grid-template-columns: 1fr;
     }
 
     .login-visual-panel {
-        min-height: 270px;
-        padding: 1.75rem;
+        min-height: 240px;
+        padding: 1.5rem;
     }
 
     .login-hero h2 {
-        font-size: 1.75rem;
+        font-size: 1.65rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .login-hero-sub {
+        font-size: 0.88rem;
+    }
+
+    .login-form-panel {
+        padding: 2rem 1.25rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 1.15rem auto;
+        padding: 0 1rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .card {
+        padding: 1rem;
     }
 }
