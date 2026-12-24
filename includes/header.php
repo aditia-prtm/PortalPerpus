@@ -23,17 +23,23 @@ $navItems = [
 <body>
 <header class="navbar">
     <div class="nav-inner">
-        <a href="index.php" class="brand">Perpustakaan</a>
+        <a href="index.php" class="brand">
+            <span class="brand-title"><span class="brand-light">portal</span><span class="brand-bold">PERPUS</span></span>
+            <span class="brand-sub">SISTEM INFORMASI PERPUSTAKAAN</span>
+        </a>
         <nav class="nav-links">
             <?php foreach ($navItems as $file => $label): ?>
                 <a href="<?= $file ?>" class="<?= $currentPage === $file ? 'active' : '' ?>">
                     <?= e($label) ?>
                 </a>
             <?php endforeach; ?>
-            <?php if (!empty($_SESSION['logged_in'])): ?>
-                <a href="logout.php" class="nav-logout">Logout (<?= e($_SESSION['username'] ?? 'admin') ?>)</a>
-            <?php endif; ?>
         </nav>
+        <?php if (!empty($_SESSION['logged_in'])): ?>
+            <div class="nav-user">
+                <span class="nav-username"><?= e($_SESSION['username'] ?? 'admin') ?></span>
+                <a href="logout.php" class="nav-logout-btn">Logout</a>
+            </div>
+        <?php endif; ?>
     </div>
 </header>
 <main class="container">
