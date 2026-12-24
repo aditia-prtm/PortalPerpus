@@ -27,6 +27,9 @@ $navItems = [
                     <?= e($label) ?>
                 </a>
             <?php endforeach; ?>
+            <?php if (!empty($_SESSION['logged_in'])): ?>
+                <a href="logout.php" class="nav-logout">Logout (<?= e($_SESSION['username'] ?? 'admin') ?>)</a>
+            <?php endif; ?>
         </nav>
     </div>
 </header>

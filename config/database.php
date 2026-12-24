@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../includes/auth.php';
+requireLogin();
+
 // Konfigurasi koneksi database MariaDB / MySQL
 // Sesuaikan dengan pengaturan server lokal Anda (XAMPP / Laragon / MySQL).
 define('DB_HOST', '127.0.0.1');
