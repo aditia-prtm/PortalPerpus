@@ -1,0 +1,39 @@
+<?php
+$currentPage = basename($_SERVER['PHP_SELF']);
+$navItems = [
+    'index.php'        => 'Dashboard',
+    'buku.php'         => 'Buku',
+    'anggota.php'      => 'Anggota',
+    'peminjaman.php'   => 'Peminjaman',
+    'pengembalian.php' => 'Pengembalian',
+    'laporan.php'      => 'Laporan & MV',
+];
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= e($pageTitle ?? 'Sistem Perpustakaan') ?> — Perpustakaan</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="index.php" class="brand">Perpustakaan</a>
+        <nav class="nav-links">
+            <?php foreach ($navItems as $file => $label): ?>
+                <a href="<?= $file ?>" class="<?= $currentPage === $file ? 'active' : '' ?>">
+                    <?= e($label) ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+    </div>
+</header>
+<main class="container">
+<?php if (!empty($flashSuccess)): ?>
+    <div class="alert alert-success"><?= e($flashSuccess) ?></div>
+<?php endif; ?>
+<?php if (!empty($flashError)): ?>
+    <div class="alert alert-danger"><?= e($flashError) ?></div>
+<?php endif; ?>
